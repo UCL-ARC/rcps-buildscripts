@@ -1,0 +1,78 @@
+#!/bin/bash
+
+# This script installs Mathematica 13.1 
+# Brian Alston January 2018
+# Updated from 10.4 - August 2016
+# Updated to 11.0.1 - October 2016
+# Updated to remind to install of Tunnel.m package for multi-node communication - January 2017
+# Updated to 11.2 - January 2018
+# Updated to 11.3 - March 2018
+# Updated to 12.2 - February 2021
+# Updated to 13.1 - August 2022
+# Based on spm12_install by Owain Kenway
+# Updated to 15.0.1 - Nov 2026
+
+# You need to download the Mathematica installer (web documentation) from the Wolfram User Portal
+# (https://account.wolfram.com/products) using UCL SSO login.
+# Place it somewhere in your file-system and set the SRC_ARCHIVE & MATH_INSTALLER 
+# variables appropriately.
+
+VERSION=${VERSION:-15.0.1}
+INSTALL_PREFIX=${INSTALL_PREFIX:-/apps/Mathematica}
+SRC_ARCHIVE=${SRC_ARCHIVE:-/apps/pkg-store/Mathematica}
+MATH_INSTALLER=${MATH_INSTALLER:-Wolfram_15.0.1_LIN.sh}
+EXTRA_FILES=${EXTRA_FILES:-/apps/build_scripts/files/mathematica_UCL}
+
+set -e
+startDir=`pwd`
+
+if [ ! -f $SRC_ARCHIVE/$MATH_INSTALLER ]
+then
+    echo ""
+    echo "*** ERROR: Cannot find Mathematica installer"
+    echo ""
+    echo "You need to download the Mathematica installer (web documentation) from the Wolfram User Portal"
+    echo "(https://account.wolfram.com/) using UCL SSO login or"
+    echo "from the UCL Software Database (https://swdb.ucl.ac.uk) using your UCL login."
+    echo "Place it somewhere in your file-system and set the SRC_ARCHIVE & MATH_INSTALLER" 
+    echo "variables appropriately."
+    echo ""
+    exit 1
+fi
+
+# Run the installer.
+
+cd $SRC_ARCHIVE
+./$MATH_INSTALLER -- -auto -createdir=y -targetdir=$INSTALL_PREFIX/$VERSION \
+  -execdir=$INSTALL_PREFIX/$VERSION/bin
+
+# install UCL mathpass file
+
+cd $INSTALL_PREFIX/$VERSION
+mkdir -p share/Licensing
+cd share/Licensing
+cp $EXTRA_FILES/mathpass-UCL mathpass
+
+# install Legion Kernel startup file
+
+# cd ..
+# mkdir -p Kernel
+# cd Kernel
+# cp $EXTRA_FILES/init.m .
+
+# install Legion Default Parallel Kernels Prefs file
+
+# cd $INSTALL_PREFIX
+# mkdir -p UCL
+# cd UCL
+# cp $EXTRA_FILES/Parallel_Preferences.m_UCL .
+
+cd $startDir
+
+echo ""
+echo "Mathematica installation finished."
+# echo ""
+# echo "    ./mathematica-tunnel_install"
+# echo ""
+# echo "to support running kernels on multiple nodes."
+# echo ""
