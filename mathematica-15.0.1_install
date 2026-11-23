@@ -46,11 +46,11 @@ cd $SRC_ARCHIVE
 ./$MATH_INSTALLER -- -auto -createdir=y -targetdir=$INSTALL_PREFIX/$VERSION \
   -execdir=$INSTALL_PREFIX/$VERSION/bin
 
-# install UCL mathpass file
+# install UCL mathpass file (to $BaseDirectory/Licensing)
 
 cd $INSTALL_PREFIX/$VERSION
-mkdir -p share/Licensing
-cd share/Licensing
+mkdir -p Licensing
+cd Licensing
 cp $EXTRA_FILES/mathpass-UCL mathpass
 
 # install Legion Kernel startup file
